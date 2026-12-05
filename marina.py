@@ -225,10 +225,11 @@ def call_groq_stream(messages, temperature, max_tokens):
                     data = resp.text
                 return {"error": map_groq_error(resp.status_code, data), "text": ""}
             full_chunks = []
-            for raw_line in resp.iter_lines(decode_unicode=True):
+            for raw_line in resp.iter_lines(decode_unicode=False):
                 if not raw_line:
                     continue
-                line = raw_line.strip()
+                # Decode Groq SSE chunks explicitly as UTF-8.
+                line = raw_line.decode("utf-8", errors="replace").strip() if isinstance(raw_line, bytes) else str(raw_line).strip()
                 if not line.startswith("data:"):
                     continue
                 data_str = line[5:].strip()
