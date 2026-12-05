@@ -178,15 +178,13 @@ def call_groq(messages, temperature, max_tokens):
         return {"error": "GROQ_API_KEY missing"}
     headers = {
         "Authorization": "Bearer " + GROQ_API_KEY,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://google.com/marina-coli",
-        "X-Title": "M.A.R.I.N.A GPT AI"
+        "Content-Type": "application/json"
     }
     payload = {
         "model": GROQ_MODEL,
         "messages": messages,
         "temperature": float(temperature),
-        "max_tokens": int(max_tokens)
+        "max_completion_tokens": int(max_tokens)
     }
     try:
         resp = requests.post(GROQ_API_URL, headers=headers, data=json.dumps(payload), timeout=60)
@@ -209,15 +207,13 @@ def call_groq_stream(messages, temperature, max_tokens):
         return {"error": "GROQ_API_KEY missing", "text": ""}
     headers = {
         "Authorization": "Bearer " + GROQ_API_KEY,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://google.com/marina-coli",
-        "X-Title": "M.A.R.I.N.A GPT AI"
+        "Content-Type": "application/json"
     }
     payload = {
         "model": GROQ_MODEL,
         "messages": messages,
         "temperature": float(temperature),
-        "max_tokens": int(max_tokens),
+        "max_completion_tokens": int(max_tokens),
         "stream": True
     }
     try:
