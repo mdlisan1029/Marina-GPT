@@ -257,7 +257,7 @@ def test_api_key(key):
     global GROQ_API_KEY
     GROQ_API_KEY = key.strip()
     messages = [{"role": "user", "content": "Reply with exactly one word: OK"}]
-    result = call_groq(messages, 0.0, 3)
+    result = call_groq(messages, 0.0, 256)
     if "error" in result:
         return False
     text = result.get("text", "").strip().upper()
